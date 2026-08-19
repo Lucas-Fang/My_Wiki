@@ -1,3 +1,7 @@
+---
+description: DMS 快捷键
+---
+
 # 🎹 niri + DMS 自定义快捷键指南
 
 > 💡 **提示**：

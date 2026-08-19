@@ -9,14 +9,108 @@ Mujoco官网：[MuJoCo 官方文档](https://mujoco.readthedocs.io/en/stable/ove
 学习视频链接[【教程】2025新版mujoco建模与仿真](https://www.bilibili.com/video/BV1wMdHYVEnx?vd_source=6bb9dc8d77886fc937032b139ad7debc)
 ## 一、环境安装
 
-观看视频安装即可
+**MuJoCo 常见有三种安装方式，按使用场景选择即可**：
+
+| 安装方式           | 优点                                           | 缺点                        | 适合场景                   |
+| -------------- | -------------------------------------------- | ------------------------- | ---------------------- |
+| 官方 Release 二进制 | 安装简单，包含 `simulate`、`compile` 等工具，适合 C/C++ 开发 | 需要手动配置环境变量；平台和架构必须匹配      | 使用官方示例、C/C++、命令行工具     |
+| Python `pip` 包 | 安装最快，自动携带 MuJoCo 动态库；便于与 Gymnasium、强化学习库结合   | 不提供完整的源码和桌面工具；主要面向 Python | Python 仿真、强化学习、快速验证    |
+| 源码编译           | 可修改源码、启用调试和自定义编译选项                           | 编译时间长，依赖多，维护成本高           | 修改 MuJoCo 内核、底层开发、贡献代码 |
+|                |                                              |                           |                        |
+### 1.1 下载官方Release版本
+
+MuJoCo 的官方二进制 Release 可从 [GitHub Releases](https://github.com/google-deepmind/mujoco/releases) 下载。以下以 Linux x86_64 为例（版本号请替换为 Release 页面中的最新版本）：
+![633](1786633819387106425.png)
+
+```bash
+# Ubuntu/Debian 依赖
+sudo apt update
+sudo apt install -y libglfw3 libglew2.2 libosmesa6 libxrandr2 libxinerama1 libxcursor1
+
+# Fedora 依赖（与上面的 apt 命令二选一）
+sudo dnf install -y glfw glew libglvnd-glx mesa-libOSMesa libXrandr libXinerama libXcursor
+
+# 下载并解压官方 Release
+cd ~/Applications
+wget https://github.com/google-deepmind/mujoco/releases/download/3.7.0/mujoco-3.7.0-linux-x86_64.tar.gz
+tar -xzf mujoco-3.7.0-linux-x86_64.tar.gz
+
+# 配置环境变量（也可将下面三行写入 ~/.bashrc）
+export MUJOCO_HOME="$HOME/Applications/mujoco-3.7.0"
+export PATH="$MUJOCO_HOME/bin:$PATH"
+export LD_LIBRARY_PATH="$MUJOCO_HOME/bin:${LD_LIBRARY_PATH:-}"
+
+# 4. 验证安装：查看版本并启动官方模拟器
+compile -h
+simulate
+```
+
+如果希望每次打开终端都自动生效，将环境变量追加到 shell 配置文件：
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export MUJOCO_HOME="$HOME/Applications/mujoco-3.7.0"
+export PATH="$MUJOCO_HOME/bin:$PATH"
+export LD_LIBRARY_PATH="$MUJOCO_HOME/bin:${LD_LIBRARY_PATH:-}"
+EOF
+source ~/.bashrc
+```
+
+说明：Release 压缩包已经包含 MuJoCo 的运行库和 `simulate`、`compile` 等工具，不需要再编译源码。若使用 ARM64、macOS 或 Windows，请在 Releases 页面选择对应平台的压缩包，并相应调整解压目录和动态库环境变量。
+
+### 1.2 使用 Python `pip` 安装
+
+MuJoCo 官方 Python 绑定会自动下载并管理对应的 MuJoCo 二进制库，通常不需要手动设置 `MUJOCO_HOME`：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate                 # Fedora/Ubuntu
+python -m pip install --upgrade pip
+python -m pip install mujoco
+
+# 验证
+python -c "import mujoco; print(mujoco.__version__)"
+```
+
+如果使用 Gymnasium 等强化学习环境，可一并安装：
+
+```bash
+python -m pip install "gymnasium[mujoco]"
+```
+
+### 1.3 从源码编译
+
+源码编译适合需要修改 MuJoCo 内核或进行底层调试的场景。先安装 Git、CMake、C/C++ 编译器及图形依赖：
+
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install -y git cmake build-essential libglfw3-dev libglew-dev libosmesa6-dev
+
+# Fedora
+sudo dnf install -y git cmake gcc-c++ glfw-devel glew-devel mesa-libOSMesa-devel
+```
+
+然后从官方仓库编译：
+
+```bash
+git clone https://github.com/google-deepmind/mujoco.git
+cd mujoco
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+
+# 可选：运行测试
+ctest --test-dir build --output-on-failure
+```
+
+源码构建完成后，可将 `build`（或安装后的 `bin`、`lib` 目录）加入 `PATH` 和 `LD_LIBRARY_PATH`；具体目录以当前版本的 CMake 输出为准。
 
 ## 二、搭建机器人模型
 
-### 1. 使用SW转URDF,URDF转MJCF
+### 2.1  使用SW转URDF,URDF转MJCF
 - SW ->URDF
   详情请见Vinvi战队ROS2教程[ROS2机器人操作系统教程](https://www.sdutvincirobot.top/wiki/2023-12-30-ros2-tutorial/0900-ke-shi-hua-ping-tai-rviz2-yu-urdf-jian-mo-yu-yan#sw2urdf)
-![505](Pasted%20image%2020260721235907.png)
+![730](Pasted%20image%2020260721235907.png)
 
 - URDF->MJCF
 ```bash
@@ -696,4 +790,3 @@ MUJOCO_GL=glx \
 
 ../build/demo编译后生成的可执行文件
 ```
-

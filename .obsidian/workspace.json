@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI_Agent/Claude Code Install.md",
+                "file": "Robotics/Mujoco/Mujoco学习记录.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Claude Code Install"
+              "title": "Mujoco学习记录"
             }
           },
           {
@@ -186,13 +186,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "README.md",
+                "file": "Robotics/Mujoco/Mujoco学习记录.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "README 的大纲"
+              "title": "大纲"
             }
           }
         ],
@@ -217,12 +217,14 @@
   },
   "active": "e175f4393aab027b",
   "lastOpenFiles": [
-    "Robotics/Mujoco/Mujoco学习记录.md",
-    "Linux/我的Linux踩坑记.md",
-    "Linux/Yazi食用方法.md",
-    "Linux/NiRi_DMS_using_Clue/DMS_keys.md",
-    "AI_Agent/Claude Code Install.md",
     "README.md",
+    "Linux/我的Linux踩坑记.md",
+    "Robotics/Mujoco/Mujoco学习记录.md",
+    "Pictures/1786633819387106425.png",
+    "Linux/Git使用方法.md",
+    "Linux/NiRi_DMS_using_Clue/DMS_keys.md",
+    "Linux/Yazi食用方法.md",
+    "AI_Agent/Claude Code Install.md",
     "Pictures/Pasted image 20260721231329.png",
     "Pictures/Pasted image 20260721235907.png",
     "Pictures",
